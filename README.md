@@ -93,10 +93,6 @@ Coreutils:
 
 [Count word frequencies](apps/wordfreq/main.go) by [serge-hulne](https://github.com/serge-hulne)
 
-[DuckDB shell](https://github.com/lmangani/soloduck) by [Lorenzo Mangani](https://github.com/lmangani)
-
-[FreeSWITCH module](https://github.com/rts-cn/mod_solod) by [seven1240](https://github.com/seven1240)
-
 [IP address encryption and obfuscation](https://github.com/jedisct1/go-ipcrypt/tree/main/so) by [Frank Denis](https://github.com/jedisct1)
 
 [Reverse lines in file](apps/reverse/main.go)
