@@ -1,0 +1,9 @@
+CFLAGS_CORE := -O2 -g -std=gnu11 -Wall -Wextra -Werror -Wno-unused-parameter -I.
+SANITIZE := -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer
+CFLAGS := $(CFLAGS_CORE) $(SANITIZE)
+
+.PHONY: run
+run:
+	@mkdir -p build
+	@cc $(CFLAGS) -I. -o build/main $(example)/main.c so/*/*.c
+	@build/main && rm -rf build/main build/main.dSYM
