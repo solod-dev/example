@@ -5,5 +5,5 @@ CFLAGS := $(CFLAGS_CORE) $(SANITIZE)
 .PHONY: run
 run:
 	@mkdir -p build
-	@cc $(CFLAGS) -I. -o build/main $(example)/main.c so/*/*.c
+	@cc $(CFLAGS) -I. -o build/main $(example)/main.c $(filter-out %_test.c,$(wildcard so/*/*.c))
 	@build/main && rm -rf build/main build/main.dSYM

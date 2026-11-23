@@ -4,8 +4,10 @@
 #include <stdio.h>
 
 #include "so/builtin/builtin.h"
+#include "so/mem/mem.h"
+#include "so/strings/strings.h"
 
-int main(void) {
+static void basic(void) {
     // Create a string from a string literal.
     so_string s1 = so_str("Hello, world!");
     printf("s1 = %.*s\n", (int)s1.len, (const char*)s1.ptr);
@@ -29,7 +31,44 @@ int main(void) {
 
     // All these strings point to static data (string literals),
     // so there is nothing to free.
-    //
-    // If a string is heap-allocated, free it explicitly
-    // with mem_delete_string (see the lib/mem example).
+}
+
+static void operations(void) {
+    // The strings package provides common string manipulation functions.
+    bool contains = strings_contains(so_str("hello world"), so_str("world"));
+    printf("contains = %s\n", contains ? "true" : "false");
+
+    so_int count = strings_count(so_str("hello world"), so_str("l"));
+    printf("count = %td\n", count);
+
+    bool has_prefix = strings_has_prefix(so_str("hello world"), so_str("hello"));
+    printf("has_prefix = %s\n", has_prefix ? "true" : "false");
+
+    so_int index = strings_index(so_str("hello world"), so_str("world"));
+    printf("index = %td\n", index);
+
+    // Some functions allocate memory for the result.
+    // Make sure to free it when done.
+    mem_allocator* a = &mem_system;
+    so_string replaced = strings_replace_all(a, so_str("hello"), so_str("l"), so_str("L"));
+    printf("replaced = %.*s\n", (int)replaced.len, (const char*)replaced.ptr);
+    mem_delete_string(a, replaced);
+
+    // Some functions return a string iterator.
+    strings_seq it = strings_split_seq(so_str("a,b,c"), so_str(","));
+    so_string part;
+    while (strings_seq_next(&it, &part)) {
+        printf("part = %.*s\n", (int)part.len, (const char*)part.ptr);
+    }
+    // The iterator does not own the underlying string,
+    // so there is nothing to free.
+
+    so_string lowered = strings_to_lower(a, so_str("Hello, World!"));
+    printf("lowered = %.*s\n", (int)lowered.len, (const char*)lowered.ptr);
+    mem_delete_string(a, lowered);
+}
+
+int main(void) {
+    basic();
+    operations();
 }

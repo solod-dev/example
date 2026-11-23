@@ -5,6 +5,8 @@
 #include <stdio.h>
 
 #include "so/builtin/builtin.h"
+#include "so/bytes/bytes.h"
+#include "so/mem/mem.h"
 
 // Define a type for a slice of int32_t named i32s.
 so_define_slice(i32s, int32_t);
@@ -12,9 +14,10 @@ so_define_slice(i32s, int32_t);
 // The only predefined slice types are so_bytes and so_strings.
 //  so_define_slice(so_bytes, so_byte);
 //  so_define_slice(so_strings, so_string);
-// where so_byte is a typedef for uint8_t.
+// where so_byte is uint8_t and so_string is
+// the string type (see the lib/strings example).
 
-int main(void) {
+static void basic(void) {
     // Create a slice backed by an array of 4 int32_t elements.
     int32_t arr[4] = {0};
     i32s s = so_from_array(i32s, arr);  // len=4, cap=4
@@ -33,6 +36,9 @@ int main(void) {
     // Create a subslice that contains the first two elements.
     i32s t = so_slice(s, 0, 2);
     printf("t.len = %td, t.cap = %td\n", t.len, t.cap);
+    // t shares the array with s, and it has free capacity (cap > len),
+    // so appending to t overwrites s[2] instead of panicking:
+    t = so_append(t, 9);  // arr = [1, 2, 9, 0]
 
     // To append elements of a slice to another slice, use so_extend:
     i32s s1 = so_slice(s, 0, 2);  // s1 = [1, 2]
@@ -42,13 +48,27 @@ int main(void) {
     printf("s.len = %td, s.cap = %td\n", s.len, s.cap);
     printf("arr = [%d, %d, %d, %d]\n", arr[0], arr[1], arr[2], arr[3]);
 
-    // Now s is full (len == cap), so appending to it will panic.
-    // so_append and so_extend never allocate:
+    // so_append and so_extend never allocate. Now s is full
+    // (len == cap), so appending to it will panic:
     // s = so_append(s, 5); // panic: so_append: out of capacity
 
     // All these slices view a stack-allocated array, so they are
     // automatically freed when it goes out of scope.
-    //
-    // If a slice is heap-allocated, free it explicitly
-    // with mem_delete_slice (see the lib/mem example).
+}
+
+static void heap(void) {
+    // Some functions return a slice with an allocated backing array.
+    // Make sure to free it when done.
+    mem_allocator* a = &mem_system;
+    so_byte arr[4] = {'a', 'b', 'c', 'd'};
+    so_bytes s = so_from_array(so_bytes, arr);
+    so_bytes c = bytes_clone(a, s);  // allocates
+    printf("c[0]=%c, c[1]=%c, c[2]=%c, c[3]=%c\n",
+           c.ptr[0], c.ptr[1], c.ptr[2], c.ptr[3]);
+    mem_delete_slice(a, c);
+}
+
+int main(void) {
+    basic();
+    heap();
 }
