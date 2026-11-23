@@ -20,7 +20,7 @@ so_define_slice(i32s, int32_t);
 static void basic(void) {
     // Create a slice backed by an array of 4 int32_t elements.
     int32_t arr[4] = {0};
-    i32s s = so_from_array(i32s, arr);  // len=4, cap=4
+    i32s s = so_slice_from_array(i32s, arr);  // len=4, cap=4
     // Reslice the slice to have length 0, so we can append to it.
     s = so_slice(s, 0, 0);  // len=0, cap=4
 
@@ -61,7 +61,7 @@ static void heap(void) {
     // Make sure to free it when done.
     mem_allocator* a = &mem_system;
     so_byte arr[4] = {'a', 'b', 'c', 'd'};
-    so_bytes s = so_from_array(so_bytes, arr);
+    so_bytes s = so_slice_from_array(so_bytes, arr);
     so_bytes c = bytes_clone(a, s);  // allocates
     printf("c[0]=%c, c[1]=%c, c[2]=%c, c[3]=%c\n",
            c.ptr[0], c.ptr[1], c.ptr[2], c.ptr[3]);
