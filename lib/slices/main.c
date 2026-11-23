@@ -18,11 +18,16 @@ so_define_slice(i32s, int32_t);
 // the string type (see the lib/strings example).
 
 static void basic(void) {
-    // Create a slice backed by an array of 4 int32_t elements.
+    // Create a slice backed by an array of four int32_t elements.
     int32_t arr[4] = {0};
     i32s s = so_slice_from_array(i32s, arr);  // len=4, cap=4
+
     // Reslice the slice to have length 0, so we can append to it.
     s = so_slice(s, 0, 0);  // len=0, cap=4
+
+    // You can also create an 0-length slice directly from the array:
+    i32s empty = {.ptr = arr, .cap = so_countof(arr)};  // len=0, cap=4
+    printf("empty.len = %td, empty.cap = %td\n", empty.len, empty.cap);
 
     // Append some elements to the slice.
     s = so_append(s, 1);
