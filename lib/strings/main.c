@@ -1,5 +1,5 @@
 // A string is a read-only view into a byte array.
-// It has a pointer to the bytes and a length.
+// It has a pointer to the underlying data and a length.
 // A string is not null-terminated, so it can contain null bytes.
 #include <stdio.h>
 
@@ -10,13 +10,13 @@
 static void basic(void) {
     // Create a string from a string literal.
     so_string s1 = so_str("Hello, world!");
-    printf("s1 = %.*s\n", (int)s1.len, (const char*)s1.ptr);
+    printf("s1 = %.*s\n", (int)s1.len, (const char*)s1.data);
 
     // Create a string from a C string. The result is a view,
     // not a copy, so the C string must outlive it.
     const char* cstr = "Hello, C string!";
     so_string s2 = so_string_from_cstr(cstr);
-    printf("s2 = %.*s\n", (int)s2.len, (const char*)s2.ptr);
+    printf("s2 = %.*s\n", (int)s2.len, (const char*)s2.data);
 
     // Compare two strings for equality.
     if (so_string_eq(s1, s2)) {
@@ -27,7 +27,7 @@ static void basic(void) {
 
     // Slice a string.
     so_string s3 = so_string_slice(s1, 7, 12);  // "world"
-    printf("s3 = %.*s\n", (int)s3.len, (const char*)s3.ptr);
+    printf("s3 = %.*s\n", (int)s3.len, (const char*)s3.data);
 
     // All these strings point to static data (string literals),
     // so there is nothing to free.
@@ -51,20 +51,20 @@ static void operations(void) {
     // Make sure to free it when done.
     mem_allocator* a = &mem_system;
     so_string replaced = strings_replace_all(a, so_str("hello"), so_str("l"), so_str("L"));
-    printf("replaced = %.*s\n", (int)replaced.len, (const char*)replaced.ptr);
+    printf("replaced = %.*s\n", (int)replaced.len, (const char*)replaced.data);
     mem_delete_string(a, replaced);
 
     // Some functions return a string iterator.
     strings_seq it = strings_split_seq(so_str("a,b,c"), so_str(","));
     so_string part;
     while (strings_seq_next(&it, &part)) {
-        printf("part = %.*s\n", (int)part.len, (const char*)part.ptr);
+        printf("part = %.*s\n", (int)part.len, (const char*)part.data);
     }
     // The iterator does not own the underlying string,
     // so there is nothing to free.
 
     so_string lowered = strings_to_lower(a, so_str("Hello, World!"));
-    printf("lowered = %.*s\n", (int)lowered.len, (const char*)lowered.ptr);
+    printf("lowered = %.*s\n", (int)lowered.len, (const char*)lowered.data);
     mem_delete_string(a, lowered);
 }
 

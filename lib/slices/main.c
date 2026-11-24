@@ -1,6 +1,7 @@
 // A slice is a view into an array.
-// It has a pointer to the array, a length (the number of elements in the slice),
-// and a capacity (the maximum number of elements the slice can hold).
+// It has a pointer to the underlying data, a length (the number
+// of elements in the slice), and a capacity (the maximum number
+// of elements the slice can hold).
 #include <stdint.h>
 #include <stdio.h>
 
@@ -11,11 +12,9 @@
 // Define a type for a slice of int32_t named i32s.
 so_define_slice(i32s, int32_t);
 
-// The only predefined slice types are so_bytes and so_strings.
-//  so_define_slice(so_bytes, so_byte);
-//  so_define_slice(so_strings, so_string);
-// where so_byte is uint8_t and so_string is
-// the string type (see the lib/strings example).
+// The only predefined slice types are:
+// - so_bytes - a slice of so_byte (uint8_t).
+// - so_strings - a slice of so_string (see the lib/strings example).
 
 static void basic(void) {
     // Create a slice backed by an array of four int32_t elements.
@@ -26,7 +25,7 @@ static void basic(void) {
     s = so_slice(s, 0, 0);  // len=0, cap=4
 
     // You can also create an 0-length slice directly from the array:
-    i32s empty = {.ptr = arr, .cap = so_countof(arr)};  // len=0, cap=4
+    i32s empty = {.data = arr, .cap = so_countof(arr)};  // len=0, cap=4
     printf("empty.len = %td, empty.cap = %td\n", empty.len, empty.cap);
 
     // Append some elements to the slice.
@@ -69,7 +68,7 @@ static void heap(void) {
     so_bytes s = so_slice_from_array(so_bytes, arr);
     so_bytes c = bytes_clone(a, s);  // allocates
     printf("c[0]=%c, c[1]=%c, c[2]=%c, c[3]=%c\n",
-           c.ptr[0], c.ptr[1], c.ptr[2], c.ptr[3]);
+           c.data[0], c.data[1], c.data[2], c.data[3]);
     mem_delete_slice(a, c);
 }
 
