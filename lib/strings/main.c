@@ -56,6 +56,15 @@ static void operations(void) {
     so_int index = strings_index(so_str("hello world"), so_str("world"));
     printf("index = %td\n", index);
 
+    // Iterate over the runes in a string.
+    so_int i = 0;
+    so_rune r = 0;
+    so_string s = so_str("hi 世界");
+    strings_rune_seq rune_it = strings_runes_seq(s);
+    while (strings_rune_seq_next(&rune_it, &i, &r)) {
+        printf("rune at index %td = U+%04X\n", i, r);
+    }
+
     // Some functions allocate memory for the result.
     // Make sure to free it when done.
     mem_allocator* a = &mem_system;
