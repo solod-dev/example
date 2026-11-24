@@ -37,6 +37,13 @@ static void basic(void) {
     printf("s.len = %td, s.cap = %td\n", s.len, s.cap);
     printf("arr = [%d, %d, %d, %d]\n", arr[0], arr[1], arr[2], arr[3]);
 
+    // Read or change an individual element directly.
+    s.data[2] = 4;
+    printf("s[2] = %d\n", s.data[2]);
+    // Or through the bound-checked so_at function.
+    so_at(s, 2) = 5;
+    printf("s[2] = %d\n", so_at(s, 2));
+
     // Create a subslice that contains the first two elements.
     i32s t = so_slice(s, 0, 2);
     printf("t.len = %td, t.cap = %td\n", t.len, t.cap);

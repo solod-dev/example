@@ -5,6 +5,7 @@
 #include "so/builtin/builtin.h"
 
 // Create a new error with the given message.
+// Only create errors at the file level.
 static so_error err_oops = errors_new("something went wrong");
 
 // Functions return so_error* if they can fail.
@@ -13,6 +14,11 @@ static so_error* read_data(bool fail) {
         // Simulate an error condition.
         return &err_oops;
     }
+
+    // Don't use errors_new inside a function, otherwise you'd
+    // be returning a pointer to a stack-allocated object.
+    // so_error err = errors_new("another error");
+
     // Success.
     return NULL;
 }

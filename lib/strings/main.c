@@ -18,6 +18,15 @@ static void basic(void) {
     so_string s2 = so_string_from_cstr(cstr);
     printf("s2 = %.*s\n", (int)s2.len, (const char*)s2.data);
 
+    // Read an individual byte directly.
+    so_byte ch = s1.data[1];
+    printf("s1[1] = %c\n", ch);
+    // Or through the bound-checked so_at function.
+    so_byte ch2 = so_at(s1, 1);
+    printf("s1[1] = %c\n", ch2);
+    // Strings are read-only. Changing a string is a compile-time error.
+    // s1.data[1] = 'a';  // error: expression must be a modifiable lvalue
+
     // Compare two strings for equality.
     if (so_string_eq(s1, s2)) {
         printf("s1 and s2 are equal\n");
