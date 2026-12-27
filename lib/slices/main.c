@@ -1,85 +1,82 @@
-// A slice is a view into an array.
-// It has a pointer to the underlying data, a length (the number
-// of elements in the slice), and a capacity (the maximum number
-// of elements the slice can hold).
-#include <stdint.h>
-#include <stdio.h>
+// The slices package provides various functions useful
+// with slices of any type, including sorting and searching.
 
 #include "so/builtin/builtin.h"
-#include "so/bytes/bytes.h"
+#include "so/fmt/fmt.h"
+#include "so/slices/slices.h"
 #include "so/mem/mem.h"
 
-// Define a type for a slice of int32_t named i32s.
-so_define_slice(i32s, int32_t);
+// declare a integer slice type.
+// so_define_slice(name, element_type)
+so_define_slice(ints, so_int);
 
-// The only predefined slice types are:
-// - so_bytes - a slice of so_byte (uint8_t).
-// - so_strings - a slice of so_string (see the lib/strings example).
-
-static void basic(void) {
-    // Create a slice backed by an array of four int32_t elements.
-    int32_t arr[4] = {0};
-    i32s s = so_slice_from_array(i32s, arr);  // len=4, cap=4
-
-    // Reslice the slice to have length 0, so we can append to it.
-    s = so_slice(s, 0, 0);  // len=0, cap=4
-
-    // You can also create an 0-length slice directly from the array:
-    i32s empty = {.data = arr, .cap = so_countof(arr)};  // len=0, cap=4
-    printf("empty.len = %td, empty.cap = %td\n", empty.len, empty.cap);
-
-    // Append some elements to the slice.
-    s = so_append(s, 1);
-    s = so_append(s, 2, 3);
-
-    // The slice now has length 3 and capacity 4,
-    // and the underlying array contains [1, 2, 3, 0].
-    printf("s.len = %td, s.cap = %td\n", s.len, s.cap);
-    printf("arr = [%d, %d, %d, %d]\n", arr[0], arr[1], arr[2], arr[3]);
-
-    // Read or change an individual element directly.
-    s.data[2] = 4;
-    printf("s[2] = %d\n", s.data[2]);
-    // Or through the bound-checked so_at function.
-    so_at(s, 2) = 5;
-    printf("s[2] = %d\n", so_at(s, 2));
-
-    // Create a subslice that contains the first two elements.
-    i32s t = so_slice(s, 0, 2);
-    printf("t.len = %td, t.cap = %td\n", t.len, t.cap);
-    // t shares the array with s, and it has free capacity (cap > len),
-    // so appending to t overwrites s[2] instead of panicking:
-    t = so_append(t, 9);  // arr = [1, 2, 9, 0]
-
-    // To append elements of a slice to another slice, use so_extend:
-    i32s s1 = so_slice(s, 0, 2);  // s1 = [1, 2]
-    i32s s2 = so_slice(s, 0, 2);  // s2 = [1, 2]
-    s = so_extend(s1, s2);        // s = [1, 2, 1, 2]
-
-    printf("s.len = %td, s.cap = %td\n", s.len, s.cap);
-    printf("arr = [%d, %d, %d, %d]\n", arr[0], arr[1], arr[2], arr[3]);
-
-    // so_append and so_extend never allocate. Now s is full
-    // (len == cap), so appending to it will panic:
-    // s = so_append(s, 5); // panic: so_append: out of capacity
-
-    // All these slices view a stack-allocated array, so they are
-    // automatically freed when it goes out of scope.
-}
-
-static void heap(void) {
-    // Some functions return a slice with an allocated backing array.
-    // Make sure to free it when done.
-    mem_allocator* a = &mem_system;
-    so_byte arr[4] = {'a', 'b', 'c', 'd'};
-    so_bytes s = so_slice_from_array(so_bytes, arr);
-    so_bytes c = bytes_clone(a, s);  // allocates
-    printf("c[0]=%c, c[1]=%c, c[2]=%c, c[3]=%c\n",
-           c.data[0], c.data[1], c.data[2], c.data[3]);
-    mem_delete_slice(a, c);
+// cmp_int_desc is a comparison function for sorting ints in descending order.
+static int cmp_int_desc(const void* a, const void* b) {
+    return *(int*)b - *(int*)a;
 }
 
 int main(void) {
-    basic();
-    heap();
+    // Allocate a slice on the heap.
+    // mem_make_slice(allocator, slice_type, slice_len, slice_cap)
+    mem_allocator* a = &mem_system;          // malloc/free
+    ints s = mem_make_slice(a, ints, 4, 4);  // len = cap = 4
+    for (so_int i = 0; i < s.len; i++) {
+        so_at(s, i) = (s.len - i) * 10;
+    }
+    fmt_printf("s = [%d %d %d %d]\n",
+               fmt_int(so_at(s, 0)), fmt_int(so_at(s, 1)),
+               fmt_int(so_at(s, 2)), fmt_int(so_at(s, 3)));
+    fmt_printf("s.len = %d, s.cap = %d\n", fmt_int(s.len), fmt_int(s.cap));
+
+    // slices_append grows a heap-allocated slice.
+    // It automatically reallocates as necessary.
+    s = slices_append(a, s, 50, 60);
+    fmt_printf("s[4] = %d, s[5] = %d\n", fmt_int(so_at(s, 4)), fmt_int(so_at(s, 5)));
+    fmt_printf("s.len = %d, s.cap = %d\n", fmt_int(s.len), fmt_int(s.cap));
+
+    // slices_extend appends all elements from another slice.
+    // Also reallocates as necessary.
+    ints other = mem_make_slice(a, ints, 2, 2);
+    so_at(other, 0) = 70;
+    so_at(other, 1) = 80;
+    s = slices_extend(a, s, other);
+    fmt_printf("s[6] = %d, s[7] = %d\n", fmt_int(so_at(s, 6)), fmt_int(so_at(s, 7)));
+    fmt_printf("s.len = %d, s.cap = %d\n", fmt_int(s.len), fmt_int(s.cap));
+
+    // slices_contains checks whether a value is in the slice.
+    fmt_printf("s contains 30 = %t\n", fmt_bool(slices_contains(s, 30)));
+    fmt_printf("s contains 99 = %t\n", fmt_bool(slices_contains(s, 99)));
+
+    // slices_index returns the index of the first occurrence, or -1.
+    fmt_printf("s index of 30 = %d\n", fmt_int(slices_index(s, 30)));
+    fmt_printf("s index of 99 = %d\n", fmt_int(slices_index(s, 99)));
+
+    // slices_clone creates a shallow copy of a slice.
+    ints clone = slices_clone(a, s);
+    fmt_printf("s[2] = %d, clone[2] = %d\n", fmt_int(so_at(s, 2)), fmt_int(so_at(clone, 2)));
+
+    // slices_equal checks whether two slices have the same elements.
+    fmt_printf("s == clone? %t\n", fmt_bool(slices_equal(s, clone)));
+
+    // slices_min and slices_max return the smallest/largest element.
+    fmt_printf("min(s) = %d\n", fmt_int(slices_min(s)));
+    fmt_printf("max(s) = %d\n", fmt_int(slices_max(s)));
+
+    // slices_sort sorts a slice of ordered types in ascending order.
+    slices_sort(s);
+    fmt_printf("s asc = [%d %d %d %d ...]\n",
+               fmt_int(so_at(s, 0)), fmt_int(so_at(s, 1)),
+               fmt_int(so_at(s, 2)), fmt_int(so_at(s, 3)));
+
+    // slices_sort_func sorts with a custom comparison function.
+    // Here we sort in descending order using the function defined above.
+    slices_sort_func(s, cmp_int_desc);
+    fmt_printf("s desc = [%d %d %d %d ...]\n",
+               fmt_int(so_at(s, 0)), fmt_int(so_at(s, 1)),
+               fmt_int(so_at(s, 2)), fmt_int(so_at(s, 3)));
+
+    // Release the allocated memory.
+    mem_delete_slice(a, clone);
+    mem_delete_slice(a, other);
+    mem_delete_slice(a, s);
 }
