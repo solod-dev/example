@@ -1,8 +1,22 @@
 # Solod by example
 
-A hands-on introduction to [Solod](https://github.com/solod-dev/solod) — a high-level C library inspired by Go's stdlib.
+A hands-on introduction to [Solod](https://github.com/solod-dev/solod) — a batteries-included C11 library inspired by Go's stdlib.
 
 This repo contains individual [examples](#examples) and small [apps](#apps) that show how to use the library.
+
+> This is a work in progress. More examples will be added soon.
+
+## Examples
+
+[Built-ins](lib/builtin/main.c) •
+[Strings](lib/strings/main.c) •
+[Slices](lib/slices/main.c) •
+[Directories](lib/file-dirs/main.c) •
+[Env variables](lib/env/main.c)
+
+## Apps
+
+...
 
 ## Setup
 
@@ -18,12 +32,4 @@ Then run an example:
 make run example=lib/strings
 ```
 
-## Examples
-
-[Built-ins](lib/builtin/main.c)
-[Strings](lib/strings/main.c) •
-[Slices](lib/slices/main.c) •
-
-## Apps
-
-...
+Partially based on [Go by Example](https://gobyexample.com/) by Mark McGranaghan, licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
