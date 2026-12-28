@@ -2,17 +2,18 @@
 // with slices of any type, including sorting and searching.
 
 #include "so/builtin/builtin.h"
+#include "so/cmp/cmp.h"
 #include "so/fmt/fmt.h"
 #include "so/slices/slices.h"
 #include "so/mem/mem.h"
 
-// declare a integer slice type.
+// declare an integer slice type.
 // so_define_slice(name, element_type)
 so_define_slice(ints, so_int);
 
 // cmp_int_desc is a comparison function for sorting ints in descending order.
 static int cmp_int_desc(const void* a, const void* b) {
-    return *(int*)b - *(int*)a;
+    return cmp_compare(*(const so_int*)b, *(const so_int*)a);
 }
 
 int main(void) {
