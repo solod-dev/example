@@ -27,8 +27,8 @@ int main(void) {
     // Iterate over the runes in a string.
     so_int i = 0;
     so_rune r = 0;
-    strings_rune_seq rune_it = strings_runes_seq(s2);
-    while (strings_rune_seq_next(&rune_it, &i, &r)) {
+    strings_rune_iter rune_it = strings_runes(s2);
+    while (strings_rune_iter_next(&rune_it, &i, &r)) {
         fmt_printf("  at index %d = %c (%U)\n", fmt_int(i), fmt_int(r), fmt_int(r));
     }
 
@@ -40,10 +40,10 @@ int main(void) {
     mem_delete_string(a, replaced);
 
     // Some functions return a string iterator.
-    strings_seq it = strings_split_seq(so_str("a,b,c"), so_str(","));
+    strings_iter it = strings_split(so_str("a,b,c"), so_str(","));
     so_string part;
     fmt_printf("split '%s':\n", fmt_cstr("a,b,c"));
-    while (strings_seq_next(&it, &part)) {
+    while (strings_iter_next(&it, &part)) {
         fmt_printf("  part = %s\n", fmt_str(part));
     }
     // The iterator does not own the underlying string,
