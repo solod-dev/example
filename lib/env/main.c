@@ -11,7 +11,8 @@ int main(void) {
 
     // Set a key/value pair.
     so_string tok_name = so_str("TOKEN");
-    os_setenv(tok_name, so_str("42"));
+    so_error* err = os_setenv(tok_name, so_str("42"));
+    if (err != NULL) so_panic(err->msg);
 
     // Get a value for a key.
     so_string tok_val = os_getenv(buf, tok_name);
@@ -24,7 +25,8 @@ int main(void) {
     fmt_printf("secret = %s\n", fmt_str(sec_val));
 
     // Unset a key.
-    os_unsetenv(tok_name);
+    err = os_unsetenv(tok_name);
+    if (err != NULL) so_panic(err->msg);
     tok_val = os_getenv(buf, tok_name);
     fmt_printf("token = %s\n", fmt_str(tok_val));
 }
