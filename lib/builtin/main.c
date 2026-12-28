@@ -12,7 +12,7 @@ static void strings(void) {
     // Create a string from a string literal.
     so_string s = so_str("hello world");
     fmt_printf("s = %s\n", fmt_str(s));
-    fmt_printf("s.length = %d\n", fmt_int(s.len));
+    fmt_printf("s.len = %d\n", fmt_int(s.len));
 
     // Create a string from a C string (a view, not a copy).
     const char* cstr = "hello";
@@ -35,7 +35,7 @@ static void strings(void) {
 static void slices(void) {
     // The only predefined slice types are:
     // - so_bytes - a slice of so_byte (uint8_t).
-    // - so_strings - a slice of so_string (see the lib/strings example).
+    // - so_strings - a slice of so_string.
     //
     // You can define new slices for other types like this:
     // so_define_slice(i32s, int32_t);
