@@ -24,7 +24,9 @@ This repo contains individual [examples](#examples) and small [apps](#apps) that
 [Reading files](lib/file-read/main.c) •
 [Writing files](lib/file-write/main.c) •
 [Scanning](lib/scanners/main.c) •
+[File paths](lib/file-paths/main.c) •
 [Directories](lib/file-dirs/main.c) •
+[Temp files](lib/file-temp/main.c) •
 [Env variables](lib/env/main.c) •
 [Logging](lib/logging/main.c)
 

@@ -7,8 +7,6 @@
 #include "so/mem/mem.h"
 #include "so/os/os.h"
 
-// Panic on error, to make examples more concise.
-// Don't do this in production code.
 static void check(so_error* err) {
     if (err != NULL) so_panic(err->msg);
 }
