@@ -17,6 +17,9 @@ This repo contains individual [examples](#examples) and small [apps](#apps) that
 [Unix time](lib/time-unix/main.c) •
 [Time format](lib/time-format/main.c) •
 [Random numbers](lib/rand/main.c) •
+[Number parsing](lib/strconv/main.c) •
+[Sorting](lib/sort/main.c) •
+[Custom sort](lib/sort-func/main.c) •
 [Directories](lib/file-dirs/main.c) •
 [Env variables](lib/env/main.c)
 

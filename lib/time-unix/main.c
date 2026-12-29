@@ -13,7 +13,8 @@ int main(void) {
     // Use unix, unix_milli, or unix_nano to get elapsed time since the Unix
     // epoch in seconds, milliseconds, or nanoseconds, respectively.
     time_time now = time_now();
-    fmt_println(fmt_str(time_time_format(now, buf, time_rfc3339_nano)));
+    so_string s = time_time_format(now, buf, time_rfc3339_nano);
+    fmt_println(fmt_str(s));
     fmt_printf("sec since epoch = %v\n", fmt_int(time_time_unix(now)));
     fmt_printf("ms  since epoch = %v\n", fmt_int(time_time_unix_milli(now)));
     fmt_printf("ns  since epoch = %v\n", fmt_int(time_time_unix_nano(now)));
@@ -21,7 +22,10 @@ int main(void) {
     // You can also convert integer seconds or nanoseconds
     // since the epoch into the corresponding time instance.
     time_time unix_now = time_unix(time_time_unix(now), 0);
-    fmt_println(fmt_str(time_time_format(unix_now, buf, time_rfc3339_nano)));
+    s = time_time_format(unix_now, buf, time_rfc3339_nano);
+    fmt_println(fmt_str(s));
+
     time_time unix_nano_now = time_unix(0, time_time_unix_nano(now));
-    fmt_println(fmt_str(time_time_format(unix_nano_now, buf, time_rfc3339_nano)));
+    s = time_time_format(unix_nano_now, buf, time_rfc3339_nano);
+    fmt_println(fmt_str(s));
 }
