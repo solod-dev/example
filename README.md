@@ -20,8 +20,10 @@ This repo contains individual [examples](#examples) and small [apps](#apps) that
 [Number parsing](lib/strconv/main.c) •
 [Sorting](lib/sort/main.c) •
 [Custom sort](lib/sort-func/main.c) •
+[JSON](lib/json/main.c) •
 [Directories](lib/file-dirs/main.c) •
-[Env variables](lib/env/main.c)
+[Env variables](lib/env/main.c) •
+[Logging](lib/logging/main.c)
 
 ## Apps
 
