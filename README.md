@@ -21,6 +21,9 @@ This repo contains individual [examples](#examples) and small [apps](#apps) that
 [Sorting](lib/sort/main.c) •
 [Custom sort](lib/sort-func/main.c) •
 [JSON](lib/json/main.c) •
+[Reading files](lib/file-read/main.c) •
+[Writing files](lib/file-write/main.c) •
+[Scanning](lib/scanners/main.c) •
 [Directories](lib/file-dirs/main.c) •
 [Env variables](lib/env/main.c) •
 [Logging](lib/logging/main.c)
