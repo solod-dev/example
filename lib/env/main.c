@@ -1,7 +1,6 @@
 // The os package provides basic functions
 // for accessing environment variables.
 
-#include "so/builtin/builtin.h"
 #include "so/fmt/fmt.h"
 #include "so/os/os.h"
 

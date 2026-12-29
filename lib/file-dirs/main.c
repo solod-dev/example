@@ -1,7 +1,6 @@
 // The os package provides basic functions
 // for working with the file system.
 
-#include "so/builtin/builtin.h"
 #include "so/fmt/fmt.h"
 #include "so/os/os.h"
 

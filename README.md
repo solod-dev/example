@@ -11,6 +11,12 @@ This repo contains individual [examples](#examples) and small [apps](#apps) that
 [Built-ins](lib/builtin/main.c) •
 [Strings](lib/strings/main.c) •
 [Slices](lib/slices/main.c) •
+[Maps](lib/maps/main.c) •
+[Memory](lib/memory/main.c) •
+[Time](lib/time/main.c) •
+[Unix time](lib/time-unix/main.c) •
+[Time format](lib/time-format/main.c) •
+[Random numbers](lib/rand/main.c) •
 [Directories](lib/file-dirs/main.c) •
 [Env variables](lib/env/main.c)
 
