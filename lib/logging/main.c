@@ -12,19 +12,15 @@ int main(void) {
     slog_logger log = slog_new(slog_text_handler_as_handler(&h));
 
     // Log a message with two attributes: a string "user" and an integer "count".
-    slog_attrs attrs = slog_attrs_of(slog_str(so_str("user"), so_str("john")),
-                                     slog_int(so_str("count"), 42));
-    slog_logger_info(&log, so_str("hello world"), attrs);
+    slog_logger_info(&log, "hello world", slog_cstr("user", "john"), slog_int("count", 42));
 
     // Debug messages are ignored at level INFO.
-    attrs = slog_attrs_of(slog_str(so_str("user"), so_str("john")));
-    slog_logger_debug(&log, so_str("this won't be logged"), attrs);
+    slog_logger_debug(&log, "this won't be logged", slog_cstr("user", "john"));
 
     // Other attribute types include bool, float64, duration, time, and error.
-    attrs = slog_attrs_of(slog_bool(so_str("ok"), false),
-                          slog_duration(so_str("delay"), 500 * time_millisecond));
-    slog_logger_warn(&log, so_str("retrying request"), attrs);
+    slog_logger_warn(&log, "retrying request", slog_bool("ok", false),
+                     slog_duration("delay", 500 * time_millisecond));
 
-    // Pass an empty slice when there are no attributes.
-    slog_logger_error(&log, so_str("something went wrong"), (slog_attrs){0});
+    // The attributes are optional.
+    slog_logger_error(&log, "something went wrong");
 }
