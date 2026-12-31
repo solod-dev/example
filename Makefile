@@ -11,4 +11,4 @@ run:
 	@mkdir -p build
 	@clang-format -i $(example)/*.[ch]
 	@cc $(CFLAGS) -I. -o build/main $(example)/main.c $(filter-out %_test.c,$(wildcard so/*/*.c))
-	@build/main && rm -rf build/main build/main.dSYM
+	@build/main $(args) && rm -rf build/main build/main.dSYM

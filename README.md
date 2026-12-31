@@ -29,8 +29,10 @@ This repo contains individual [examples](#examples) and small [apps](#apps) that
 [Temp files](lib/file-temp/main.c) •
 [Testing](lib/test/main.c) •
 [Benchmarking](lib/bench/main.c) •
+[Command line](lib/flags/main.c) •
 [Env variables](lib/env/main.c) •
-[Logging](lib/logging/main.c)
+[Logging](lib/logging/main.c) •
+[TCP server](lib/net/main.c)
 
 ## Apps
 
