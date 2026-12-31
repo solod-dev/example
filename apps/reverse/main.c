@@ -1,5 +1,7 @@
 // reverse - read a file and print each line reversed (byte-wise).
-// make run example=apps/reverse args="data/fruits.txt"
+//
+// make build example=apps/reverse
+// ./build/reverse data/fruits.txt
 
 #include "so/bufio/bufio.h"
 #include "so/fmt/fmt.h"

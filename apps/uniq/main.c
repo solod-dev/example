@@ -1,5 +1,7 @@
-// uniq - filter out repeated lines in a file.
-// make run example=apps/uniq args="data/fruits.txt"
+// uniq - filter out repeated lines in a sorted file.
+//
+// make build example=apps/uniq
+// sort data/fruits.txt | ./build/uniq
 
 #include "so/bufio/bufio.h"
 #include "so/flag/flag.h"

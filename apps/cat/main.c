@@ -1,5 +1,7 @@
 // cat - concatenate and print files.
-// make run example=apps/cat args="data/hello.txt"
+//
+// make build example=apps/cat
+// ./build/cat data/hello.txt
 
 #include "so/fmt/fmt.h"
 #include "so/io/io.h"

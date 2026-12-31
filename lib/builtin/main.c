@@ -19,6 +19,12 @@ static void strings(void) {
     so_string hello = so_make_string(cstr);
     fmt_println(fmt_str(hello));
 
+    // Copy a string into a NUL-terminated C string buffer.
+    char buf[16];
+    if (so_string_cstr(hello, buf, so_countof(buf))) {
+        fmt_printf("cstr = %s\n", fmt_cstr(buf));
+    }
+
     // Take a substring (a view, not a copy).
     so_string world = so_string_slice(s, 6, 11);
     fmt_printf("s[6:11] = %s\n", fmt_str(world));

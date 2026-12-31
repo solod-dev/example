@@ -1,5 +1,7 @@
 // wc - word, line, character, and byte count (reads from standard input).
-// make run example=apps/wc args="-w < data/rains.txt"
+//
+// make build example=apps/wc
+// cat data/rains.txt | ./build/wc -w
 
 #include "so/flag/flag.h"
 #include "so/fmt/fmt.h"

@@ -1,5 +1,7 @@
 // head - display first lines of a file.
-// make run example=apps/head args="-n 5 data/rains.txt"
+//
+// make build example=apps/head
+// ./build/head -n 5 data/rains.txt
 
 #include "so/bufio/bufio.h"
 #include "so/flag/flag.h"

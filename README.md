@@ -4,8 +4,6 @@ A hands-on introduction to [Solod](https://github.com/solod-dev/solod) — a bat
 
 This repo contains individual [examples](#examples) and small [apps](#apps) that show how to use the library.
 
-> This is a work in progress. More examples will be added soon.
-
 ## Examples
 
 [Built-ins](lib/builtin/main.c) •
@@ -48,6 +46,8 @@ Coreutils:
 [wc](apps/wc/main.c)
 
 [Count word frequencies](apps/wordfreq/main.c)
+
+[Key-value store](apps/kvstore/main.c) backed by SQLite
 
 [Reverse lines in file](apps/reverse/main.c)
 
