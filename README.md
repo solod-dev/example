@@ -41,7 +41,11 @@ This repo contains individual [examples](#examples) and small [apps](#apps) that
 
 ## Apps
 
-Coreutils: [cat](apps/cat/main.c)
+Coreutils:
+[cat](apps/cat/main.c),
+[head](apps/head/main.c),
+[uniq](apps/uniq/main.c),
+[wc](apps/wc/main.c)
 
 ## Setup
 
