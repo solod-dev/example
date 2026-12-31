@@ -41,7 +41,7 @@ This repo contains individual [examples](#examples) and small [apps](#apps) that
 
 ## Apps
 
-...
+Coreutils: [cat](apps/cat/main.c)
 
 ## Setup
 
