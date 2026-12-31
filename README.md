@@ -21,6 +21,7 @@ This repo contains individual [examples](#examples) and small [apps](#apps) that
 [Sorting](lib/sort/main.c) •
 [Custom sort](lib/sort-func/main.c) •
 [JSON](lib/json/main.c) •
+[SHA hashes](lib/sha/main.c) •
 [Threads](lib/threads/main.c) •
 [Wait groups](lib/wait-groups/main.c) •
 [Worker pools](lib/worker-pools/main.c) •
