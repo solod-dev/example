@@ -27,6 +27,8 @@ This repo contains individual [examples](#examples) and small [apps](#apps) that
 [File paths](lib/file-paths/main.c) •
 [Directories](lib/file-dirs/main.c) •
 [Temp files](lib/file-temp/main.c) •
+[Testing](lib/test/main.c) •
+[Benchmarking](lib/bench/main.c) •
 [Env variables](lib/env/main.c) •
 [Logging](lib/logging/main.c)
 
