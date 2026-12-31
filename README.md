@@ -23,7 +23,7 @@ This repo contains individual [examples](#examples) and small [apps](#apps) that
 [JSON](lib/json/main.c) •
 [Reading files](lib/file-read/main.c) •
 [Writing files](lib/file-write/main.c) •
-[Scanning](lib/scanners/main.c) •
+[Scanning](lib/scan/main.c) •
 [File paths](lib/file-paths/main.c) •
 [Directories](lib/file-dirs/main.c) •
 [Temp files](lib/file-temp/main.c) •

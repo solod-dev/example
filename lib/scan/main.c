@@ -5,7 +5,7 @@
 // Here's an example line filter that writes
 // a capitalized version of all input text.
 //
-// echo 'hello world' | make run example=lib/scanners
+// echo 'hello world' | make run example=lib/scan
 
 #include "so/bufio/bufio.h"
 #include "so/fmt/fmt.h"
