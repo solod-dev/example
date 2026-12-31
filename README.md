@@ -49,6 +49,8 @@ Coreutils:
 
 [Count word frequencies](apps/wordfreq/main.c)
 
+[Reverse lines in file](apps/reverse/main.c)
+
 ## Setup
 
 The library is not included in this repo. Download the release tarball (`solod-X.Y.Z.tar.gz`) and extract its `so/` directory into the repo root:
