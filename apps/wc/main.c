@@ -26,8 +26,7 @@ typedef struct {
 // wc counts the lines, words, bytes, and characters in r.
 static so_error* wc(io_reader r, wc_opts opts, wc_counts* out) {
     wc_counts c = {0};
-    so_byte abuf[4096];
-    so_bytes buf = so_make_slice(so_bytes, abuf);
+    so_bytes buf = so_make_bytes(4096);
     bool in_word = false;
 
     for (;;) {
@@ -35,7 +34,7 @@ static so_error* wc(io_reader r, wc_opts opts, wc_counts* out) {
         so_error* err = io_reader_read(r, buf, &n);
         c.bytes += n;
         for (so_int i = 0; i < n; i++) {
-            so_byte b = abuf[i];
+            so_byte b = so_at(buf, i);
             if (b == '\n') {
                 c.lines++;
             }
@@ -61,16 +60,16 @@ static so_error* wc(io_reader r, wc_opts opts, wc_counts* out) {
 
 // print_counts prints the selected counts in c.
 static void print_counts(wc_counts c, wc_opts opts) {
-    if (opts.lines) fmt_printf("%8d", fmt_int(c.lines));
-    if (opts.words) fmt_printf("%8d", fmt_int(c.words));
-    if (opts.bytes) fmt_printf("%8d", fmt_int(c.bytes));
-    if (opts.chars) fmt_printf("%8d", fmt_int(c.chars));
+    if (opts.lines) fmt_printf("%8d", c.lines);
+    if (opts.words) fmt_printf("%8d", c.words);
+    if (opts.bytes) fmt_printf("%8d", c.bytes);
+    if (opts.chars) fmt_printf("%8d", c.chars);
     fmt_printf("\n");
 }
 
 int main(int argc, char** argv) {
-    int exit_code = 0;
-    so_strings args = os_args(&mem_system, argc, argv);
+    mem_allocator a = mem_stack_allocator(4096);
+    so_strings args = os_args(&a, argc, argv);
 
     flag_set fs = flag_new_set(so_at(args, 0));
     wc_opts opts = {0};
@@ -80,11 +79,8 @@ int main(int argc, char** argv) {
     flag_set_bool(&fs, &opts.chars, so_str("m"), false, so_str("count characters"));
 
     so_error* err = flag_set_parse(&fs, so_slice(args, 1, args.len));
-    if (err == &flag_err_help) goto cleanup;
-    if (err != NULL) {
-        exit_code = 2;
-        goto cleanup;
-    }
+    if (err == &flag_err_help) return 0;
+    if (err != NULL) return 2;
 
     if (!opts.lines && !opts.words && !opts.bytes && !opts.chars) {
         opts.lines = true;
@@ -92,18 +88,12 @@ int main(int argc, char** argv) {
         opts.bytes = true;
     }
 
-    os_file sin = os_stdin();
     wc_counts c = {0};
-    err = wc(os_file_as_reader(&sin), opts, &c);
+    err = wc(os_stdin_reader, opts, &c);
     if (err != NULL) {
-        os_file serr = os_stderr();
-        fmt_fprintf(os_file_as_writer(&serr), "wc: %v\n", fmt_err(err));
-        exit_code = 1;
-    } else {
-        print_counts(c, opts);
+        fmt_fprintf(os_stderr_writer, "wc: %v\n", err);
+        return 1;
     }
-
-cleanup:
-    mem_delete_slice(&mem_system, args);
-    return exit_code;
+    print_counts(c, opts);
+    return 0;
 }

@@ -120,13 +120,12 @@ static so_error* store_delete(kv_store* s, so_string key) {
 }
 
 static void write_err(so_error* err) {
-    os_file serr = os_stderr();
-    fmt_fprintf(os_file_as_writer(&serr), "Error: %v\n", fmt_err(err));
+    fmt_fprintf(os_stderr_writer, "Error: %v\n", err);
 }
 
 int main(int argc, char** argv) {
-    int exit_code = 0;
-    so_strings args = os_args(&mem_system, argc, argv);
+    mem_allocator a = mem_stack_allocator(4096);
+    so_strings args = os_args(&a, argc, argv);
 
     flag_set fs = flag_new_set(so_at(args, 0));
     so_string db = {0};
@@ -139,28 +138,24 @@ int main(int argc, char** argv) {
     flag_set_string(&fs, &val, so_str("val"), so_str(""), so_str("value (for set operation)"));
 
     so_error* err = flag_set_parse(&fs, so_slice(args, 1, args.len));
-    if (err == &flag_err_help) goto cleanup;
-    if (err != NULL) {
-        exit_code = 2;
-        goto cleanup;
-    }
+    if (err == &flag_err_help) return 0;
+    if (err != NULL) return 2;
 
     bool valid_op = so_string_eq(op, so_str("set")) || so_string_eq(op, so_str("get")) ||
                     so_string_eq(op, so_str("del"));
     if (!valid_op) {
         flag_set_usage(&fs);
-        exit_code = 1;
-        goto cleanup;
+        return 1;
     }
 
     kv_store s = {0};
     err = store_open(db, &s);
     if (err != NULL) {
         write_err(err);
-        exit_code = 1;
-        goto cleanup;
+        return 1;
     }
 
+    int exit_code = 0;
     if (so_string_eq(op, so_str("set"))) {
         err = store_set(&s, key, val);
         if (err != NULL) {
@@ -171,12 +166,12 @@ int main(int argc, char** argv) {
         so_string got = {0};
         err = store_get(&s, &mem_system, key, &got);
         if (err == &err_not_found) {
-            fmt_println(fmt_str(so_str("(none)")));
+            fmt_println("(none)");
         } else if (err != NULL) {
             write_err(err);
             exit_code = 1;
         } else {
-            fmt_println(fmt_str(got));
+            fmt_println(got);
             mem_delete_string(&mem_system, got);
         }
     } else {
@@ -188,8 +183,5 @@ int main(int argc, char** argv) {
     }
 
     store_close(&s);
-
-cleanup:
-    mem_delete_slice(&mem_system, args);
     return exit_code;
 }

@@ -14,9 +14,9 @@
 // print_line prints a line with an optional count prefix.
 static void print_line(so_string line, so_int count, bool show_count) {
     if (show_count) {
-        fmt_printf("%4d %s\n", fmt_int(count), fmt_str(line));
+        fmt_printf("%4d %s\n", count, line);
     } else {
-        fmt_println(fmt_str(line));
+        fmt_println(line);
     }
 }
 
@@ -56,41 +56,32 @@ static void uniq(io_reader r, bool show_count) {
 }
 
 int main(int argc, char** argv) {
-    int exit_code = 0;
-    so_strings args = os_args(&mem_system, argc, argv);
+    mem_allocator a = mem_stack_allocator(4096);
+    so_strings args = os_args(&a, argc, argv);
 
     flag_set fs = flag_new_set(so_at(args, 0));
     bool show_count = false;
     flag_set_bool(&fs, &show_count, so_str("c"), false, so_str("count occurrences of each line"));
 
     so_error* err = flag_set_parse(&fs, so_slice(args, 1, args.len));
-    if (err == &flag_err_help) goto cleanup;
-    if (err != NULL) {
-        exit_code = 2;
-        goto cleanup;
-    }
+    if (err == &flag_err_help) return 0;
+    if (err != NULL) return 2;
 
     so_strings files = flag_set_args(&fs);
     if (files.len == 0 || so_string_eq(so_at(files, 0), so_str("-"))) {
-        os_file sin = os_stdin();
-        uniq(os_file_as_reader(&sin), show_count);
-        goto cleanup;
+        uniq(os_stdin_reader, show_count);
+        return 0;
     }
 
     so_string fname = so_at(files, 0);
     os_file f = {0};
     err = os_open(fname, &f);
     if (err != NULL) {
-        os_file serr = os_stderr();
-        fmt_fprintf(os_file_as_writer(&serr), "uniq: %s: %v\n", fmt_str(fname), fmt_err(err));
-        exit_code = 1;
-        goto cleanup;
+        fmt_fprintf(os_stderr_writer, "uniq: %s: %v\n", fname, err);
+        return 1;
     }
 
     uniq(os_file_as_reader(&f), show_count);
     os_file_close(&f);
-
-cleanup:
-    mem_delete_slice(&mem_system, args);
-    return exit_code;
+    return 0;
 }

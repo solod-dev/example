@@ -80,36 +80,29 @@ static void free_entries(word_counts entries) {
 }
 
 int main(int argc, char** argv) {
-    int exit_code = 0;
-    so_strings args = os_args(&mem_system, argc, argv);
+    mem_allocator a = mem_stack_allocator(4096);
+    so_strings args = os_args(&a, argc, argv);
 
     flag_set fs = flag_new_set(so_at(args, 0));
     so_int top = 10;
     flag_set_int(&fs, &top, so_str("top"), 10, so_str("number of top words to display"));
 
     so_error* err = flag_set_parse(&fs, so_slice(args, 1, args.len));
-    if (err == &flag_err_help) goto cleanup;
-    if (err != NULL) {
-        exit_code = 2;
-        goto cleanup;
-    }
+    if (err == &flag_err_help) return 0;
+    if (err != NULL) return 2;
 
     so_strings files = flag_set_args(&fs);
     if (files.len < 1) {
-        os_file serr = os_stderr();
-        fmt_fprintf(os_file_as_writer(&serr), "Usage: wordfreq [-top N] <file>\n");
-        exit_code = 1;
-        goto cleanup;
+        fmt_fprintf(os_stderr_writer, "Usage: wordfreq [-top N] <file>\n");
+        return 1;
     }
 
     so_string fname = so_at(files, 0);
     os_file f = {0};
     err = os_open(fname, &f);
     if (err != NULL) {
-        os_file serr = os_stderr();
-        fmt_fprintf(os_file_as_writer(&serr), "wordfreq: %s: %v\n", fmt_str(fname), fmt_err(err));
-        exit_code = 1;
-        goto cleanup;
+        fmt_fprintf(os_stderr_writer, "wordfreq: %s: %v\n", fname, err);
+        return 1;
     }
 
     word_counts entries = count_words(os_file_as_reader(&f));
@@ -118,11 +111,8 @@ int main(int argc, char** argv) {
     so_int n = top < entries.len ? top : entries.len;
     for (so_int i = 0; i < n; i++) {
         word_count entry = so_at(entries, i);
-        fmt_printf("%d %s\n", fmt_int(entry.count), fmt_str(entry.word));
+        fmt_printf("%d %s\n", entry.count, entry.word);
     }
     free_entries(entries);
-
-cleanup:
-    mem_delete_slice(&mem_system, args);
-    return exit_code;
+    return 0;
 }
