@@ -21,21 +21,21 @@ int main(void) {
 
     // Retrieve a value by key (returns zero value if missing).
     so_int val = maps_get(&m, alice);
-    fmt_printf("alice = %d\n", fmt_int(val));
+    fmt_printf("alice = %d\n", val);
     val = maps_get(&m, bob);
-    fmt_printf("bob = %d\n", fmt_int(val));
+    fmt_printf("bob = %d\n", val);
     val = maps_get(&m, dave);
-    fmt_printf("dave = %d\n", fmt_int(val));
+    fmt_printf("dave = %d\n", val);
 
     // Check whether a key exists.
     bool ok = maps_has(&m, alice);
-    fmt_printf("has alice = %t\n", fmt_bool(ok));
+    fmt_printf("has alice = %t\n", ok);
     ok = maps_has(&m, dave);
-    fmt_printf("has dave = %t\n", fmt_bool(ok));
+    fmt_printf("has dave = %t\n", ok);
 
     // Get the number of entries.
     so_int count = maps_len(&m);
-    fmt_printf("len = %d\n", fmt_int(count));
+    fmt_printf("len = %d\n", count);
 
     // Iterate over all key-value pairs.
     // Order is not guaranteed.
@@ -44,18 +44,18 @@ int main(void) {
     while (maps_iter_next(&it)) {
         so_string k = maps_iter_key(&m, &it);
         so_int v = maps_iter_val(&m, &it);
-        fmt_printf("  %s = %d\n", fmt_str(k), fmt_int(v));
+        fmt_printf("  %s = %d\n", k, v);
     }
 
     // Remove a key-value pair.
     maps_delete(&m, bob);
     fmt_printf("after delete bob:\n");
-    fmt_printf("  has bob = %t\n", fmt_bool(maps_has(&m, bob)));
-    fmt_printf("  len = %d\n", fmt_int(maps_len(&m)));
+    fmt_printf("  has bob = %t\n", maps_has(&m, bob));
+    fmt_printf("  len = %d\n", maps_len(&m));
 
     // Remove all entries but keep allocated memory.
     maps_clear(&m);
-    fmt_printf("after clear: len = %d\n", fmt_int(maps_len(&m)));
+    fmt_printf("after clear: len = %d\n", maps_len(&m));
 
     // Release the allocated memory.
     maps_free(&m);

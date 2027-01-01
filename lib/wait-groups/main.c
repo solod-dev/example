@@ -36,5 +36,5 @@ int main(void) {
 
     // Block until all workers have called sync_wait_group_done.
     sync_wait_group_wait(&st.wg);
-    fmt_printf("completed = %d\n", fmt_int(atomic_load(&st.total)));
+    fmt_printf("completed = %d\n", atomic_load(&st.total));
 }

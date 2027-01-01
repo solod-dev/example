@@ -11,16 +11,16 @@ int main(void) {
     // Generate some random integers n, 0 <= n < 100.
     so_int n1 = rand_intn(r, 100);
     so_int n2 = rand_intn(r, 100);
-    fmt_printf("random ints = %v %v\n", fmt_int(n1), fmt_int(n2));
+    fmt_printf("random ints = %v %v\n", n1, n2);
 
     // Generate a floating-point f, 0.0 <= f < 1.0.
     double f = rand_float64(r);
-    fmt_printf("random float = %v\n", fmt_float(f));
+    fmt_printf("random float = %v\n", f);
 
     // You can generate random floats in other ranges, like 5.0 <= f < 10.0.
     double f1 = rand_float64(r) * 5 + 5;
     double f2 = rand_float64(r) * 5 + 5;
-    fmt_printf("random floats = %v %v\n", fmt_float(f1), fmt_float(f2));
+    fmt_printf("random floats = %v %v\n", f1, f2);
 
     // If you want a fixed seed, create a new rand_source and pass
     // it into the rand_new constructor. rand_new_pcg creates a new
@@ -30,5 +30,5 @@ int main(void) {
     rand_rand rs = rand_new(rand_pcg_as_source(&pcg));
     n1 = rand_intn(&rs, 100);
     n2 = rand_intn(&rs, 100);
-    fmt_printf("random ints (seed 42) = %v %v\n", fmt_int(n1), fmt_int(n2));
+    fmt_printf("random ints (seed 42) = %v %v\n", n1, n2);
 }

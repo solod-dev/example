@@ -18,9 +18,8 @@ static void read_full(so_string fpath) {
     so_error* err = os_read_file(&mem_system, fpath, &data);
     check(err);
 
-    fmt_println(fmt_str(fpath));
-    os_file out = os_stdout();
-    err = os_file_write(&out, data, NULL);
+    fmt_println(fpath);
+    err = os_file_write(&os_stdout, data, NULL);
     check(err);
 
     mem_delete_slice(&mem_system, data);
@@ -34,19 +33,17 @@ static void read_parts(so_string fpath) {
     so_error* err = os_open(fpath, &f);
     check(err);
 
-    fmt_println(fmt_str(fpath));
+    fmt_println(fpath);
     {
         // Read some bytes from the beginning of the file.
         // Allow up to 7 to be read, and note how many were actually read.
-        so_byte buf[7];
-        so_bytes data = so_make_slice(so_bytes, buf);
+        so_bytes data = so_make_bytes(7);
 
         so_int n1 = 0;
         err = os_file_read(&f, data, &n1);
         check(err);
 
-        so_string s = so_bytes_string(so_slice(data, 0, n1));
-        fmt_printf("%d bytes: %s\n", fmt_int(n1), fmt_str(s));
+        fmt_printf("%d bytes: %s\n", n1, so_slice(data, 0, n1));
     }
 
     {
@@ -56,14 +53,12 @@ static void read_parts(so_string fpath) {
         err = os_file_seek(&f, 8, io_seek_start, &offset);
         check(err);
 
-        so_byte buf[3];
-        so_bytes data = so_make_slice(so_bytes, buf);
+        so_bytes data = so_make_bytes(3);
         so_int n2 = 0;
         err = os_file_read(&f, data, &n2);
         check(err);
 
-        so_string s = so_bytes_string(so_slice(data, 0, n2));
-        fmt_printf("%d bytes @ %d: %s\n", fmt_int(n2), fmt_int(offset), fmt_str(s));
+        fmt_printf("%d bytes @ %d: %s\n", n2, offset, so_slice(data, 0, n2));
     }
 
     {
@@ -88,7 +83,7 @@ static void read_parts(so_string fpath) {
         so_bytes data = {0};
         err = bufio_reader_peek(&r, 7, &data);
         check(err);
-        fmt_printf("7 bytes: %s\n", fmt_str(so_bytes_string(data)));
+        fmt_printf("7 bytes: %s\n", data);
         bufio_reader_free(&r);
     }
 

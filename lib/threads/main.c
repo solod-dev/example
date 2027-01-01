@@ -35,7 +35,6 @@ int main(void) {
     // sync_thread_join blocks until the thread finishes, then releases its resources.
     for (so_int i = 0; i < n_jobs; i++) {
         sync_thread_join(threads[i]);
-        fmt_printf("job %d: %d -> %d\n", fmt_int(jobs[i].id),
-                   fmt_int(jobs[i].in), fmt_int(jobs[i].out));
+        fmt_printf("job %d: %d -> %d\n", jobs[i].id, jobs[i].in, jobs[i].out);
     }
 }

@@ -9,8 +9,7 @@ static void check(so_error* err) {
 }
 
 int main(void) {
-    so_byte abuf[os_max_path_len];
-    so_bytes buf = so_make_slice(so_bytes, abuf);
+    so_bytes buf = so_make_bytes(os_max_path_len);
 
     // The easiest way to create a temporary file is by using os_create_temp.
     // It creates the file and opens it for reading and writing. Passing an
@@ -22,7 +21,7 @@ int main(void) {
 
     // The temp file name starts with the given pattern prefix
     // and the rest is chosen automatically.
-    fmt_printf("path = %v\n", fmt_str(fname));
+    fmt_printf("path = %v\n", fname);
 
     // Write some data to the file, then close and remove it when done.
     so_byte data[] = {1, 2, 3, 4};
@@ -39,7 +38,7 @@ int main(void) {
     so_string dname = {0};
     err = os_mkdir_temp(buf, so_str(""), so_str("tdir_"), &dname);
     check(err);
-    fmt_printf("dir = %s\n", fmt_str(dname));
+    fmt_printf("dir = %s\n", dname);
 
     // Delete the directory when done.
     err = os_remove(dname);

@@ -21,12 +21,11 @@ static void handle_connection(void* arg) {
 
     // Use a buffered reader with a stack buffer to read one line
     // from the client (terminated by a newline).
-    so_byte rbuf[1024];
-    bufio_reader reader = bufio_fixed_reader(so_make_slice(so_bytes, rbuf), net_tcp_conn_as_reader(conn));
+    bufio_reader reader = bufio_fixed_reader(so_make_bytes(1024), net_tcp_conn_as_reader(conn));
     so_string message = {0};
     so_error* err = bufio_reader_read_string(&reader, &mem_system, '\n', &message);
     if (err != NULL) {
-        fmt_printf("Read error: %v\n", fmt_err(err));
+        fmt_printf("Read error: %v\n", err);
         mem_delete_string(&mem_system, message);
         net_tcp_conn_close(conn);
         mem_delete(&mem_system, conn);
@@ -37,13 +36,12 @@ static void handle_connection(void* arg) {
     so_string ack_msg = strings_to_upper(&mem_system, strings_trim_space(message));
     mem_delete_string(&mem_system, message);
 
-    so_byte wbuf[1024];
-    so_string response = fmt_sprintf(so_make_slice(so_bytes, wbuf), "ACK: %s\n", fmt_str(ack_msg));
+    so_string response = fmt_sprintf(so_make_bytes(1024), "ACK: %s\n", ack_msg);
     mem_delete_string(&mem_system, ack_msg);
 
     err = net_tcp_conn_write(conn, so_string_bytes(response), NULL);
     if (err != NULL) {
-        fmt_printf("Write error: %v\n", fmt_err(err));
+        fmt_printf("Write error: %v\n", err);
     }
 
     // Closing the connection releases resources when finished with the client.
@@ -62,10 +60,9 @@ int main(void) {
     err = net_listen_tcp(laddr, &ln);
     if (err != NULL) so_panic(err->msg);
 
-    so_byte abuf[netip_max_addr_port_len];
-    so_bytes buf = so_make_slice(so_bytes, abuf);
+    so_bytes buf = so_make_bytes(netip_max_addr_port_len);
     so_string addr_port = netip_addr_port_string(net_tcp_listener_addr(&ln), buf);
-    fmt_printf("Server listening on %s\n", fmt_str(addr_port));
+    fmt_printf("Server listening on %s\n", addr_port);
 
     // Loop indefinitely to accept new client connections.
     for (;;) {
@@ -74,13 +71,13 @@ int main(void) {
         net_tcp_conn* conn = mem_new(&mem_system, net_tcp_conn);
         err = net_tcp_listener_accept(&ln, conn);
         if (err != NULL) {
-            fmt_printf("Error accepting conn: %v\n", fmt_err(err));
+            fmt_printf("Error accepting conn: %v\n", err);
             mem_delete(&mem_system, conn);
             continue;
         }
 
         netip_addr_port raddr = net_tcp_conn_remote_addr(conn);
-        fmt_printf("Accepted connection from %s\n", fmt_str(netip_addr_port_string(raddr, buf)));
+        fmt_printf("Accepted connection from %s\n", netip_addr_port_string(raddr, buf));
 
         // Launch a new thread to handle the connection so the main loop
         // can continue accepting more connections. In real-world applications,

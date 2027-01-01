@@ -7,7 +7,8 @@
 
 int main(int argc, char** argv) {
     // Convert main's argc/argv into a slice of strings (starting with the program name).
-    so_strings args = os_args(&mem_system, argc, argv);
+    mem_allocator a = mem_stack_allocator(4096);
+    so_strings args = os_args(&a, argc, argv);
 
     // Create a flag set named after the program.
     flag_set fs = flag_new_set(so_at(args, 0));
@@ -25,30 +26,22 @@ int main(int argc, char** argv) {
 
     // Parse all arguments after the program name.
     so_error* err = flag_set_parse(&fs, so_slice(args, 1, args.len));
-    if (err == &flag_err_help) {
-        mem_delete_slice(&mem_system, args);
-        return 0;
-    }
-    if (err != NULL) {
-        mem_delete_slice(&mem_system, args);
-        return 2;
-    }
+    if (err == &flag_err_help) return 0;
+    if (err != NULL) return 2;
 
     // Print the parsed flag values and any trailing positional arguments.
-    fmt_printf("word = %s\n", fmt_str(word));
-    fmt_printf("num = %d\n", fmt_int(num));
-    fmt_printf("ok = %t\n", fmt_bool(ok));
+    fmt_printf("word = %s\n", word);
+    fmt_printf("num = %d\n", num);
+    fmt_printf("ok = %t\n", ok);
 
     so_strings tail = flag_set_args(&fs);
     for (so_int i = 0; i < tail.len; i++) {
-        fmt_printf("tail[%d] = %s\n", fmt_int(i), fmt_str(so_at(tail, i)));
+        fmt_printf("tail[%d] = %s\n", i, so_at(tail, i));
     }
 
     // The raw command-line arguments are available in args.
     fmt_printf("os_args:\n");
     for (so_int i = 0; i < args.len; i++) {
-        fmt_printf("%d: %s\n", fmt_int(i), fmt_str(so_at(args, i)));
+        fmt_printf("%d: %s\n", i, so_at(args, i));
     }
-
-    mem_delete_slice(&mem_system, args);
 }

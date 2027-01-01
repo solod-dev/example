@@ -8,11 +8,10 @@
 
 // print_hex outputs a hex-encoded SHA-256 or SHA-512 checksum.
 static void print_hex(so_bytes sum) {
-    so_byte abuf[sha512_size * 2];
-    so_bytes buf = so_make_slice(so_bytes, abuf);
+    so_bytes buf = so_make_bytes(sha512_size * 2);
     so_int n = hex_encode(buf, sum);
     so_bytes hex = so_slice(buf, 0, n);
-    fmt_println(fmt_str(so_bytes_string(hex)));
+    fmt_println(hex);
 }
 
 int main(void) {
@@ -28,16 +27,14 @@ int main(void) {
         sha256_digest_write(&d, part2);
 
         // Compute the sum.
-        so_byte buf[sha256_size];
-        so_bytes sum = sha256_digest_sum(&d, so_make_slice(so_bytes, buf));
+        so_bytes sum = sha256_digest_sum(&d, so_make_bytes(sha256_size));
         print_hex(sum);
     }
     {
         // Alternatively, calculate the checksum
         // of the input data in one shot.
         so_bytes data = so_string_bytes(so_str("hello world"));
-        so_byte buf[sha512_size];
-        so_bytes sum = sha512_sum512(so_make_slice(so_bytes, buf), data);
+        so_bytes sum = sha512_sum512(so_make_bytes(sha512_size), data);
         print_hex(sum);
     }
 }

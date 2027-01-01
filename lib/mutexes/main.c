@@ -38,5 +38,5 @@ int main(void) {
     }
 
     sync_mutex_free(&c.mu);
-    fmt_printf("count = %d\n", fmt_int(c.count));
+    fmt_printf("count = %d\n", c.count);
 }

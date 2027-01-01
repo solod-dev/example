@@ -52,5 +52,5 @@ int main(void) {
     }
     sync_chan_free(&p.jobs);
 
-    fmt_printf("total = %d\n", fmt_int(atomic_load(&p.total)));
+    fmt_printf("total = %d\n", atomic_load(&p.total));
 }

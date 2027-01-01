@@ -37,8 +37,7 @@ int main(void) {
     // function to sort fruits by name length.
     slices_sort_func(fruits, len_cmp);
     fmt_printf("[%s %s %s]\n",
-               fmt_str(so_at(fruits, 0)), fmt_str(so_at(fruits, 1)),
-               fmt_str(so_at(fruits, 2)));
+               so_at(fruits, 0), so_at(fruits, 1), so_at(fruits, 2));
 
     person pbuf[] = {
         {.name = so_str("Jax"), .age = 37},
@@ -50,7 +49,7 @@ int main(void) {
     // Sort people by age.
     slices_sort_func(people, age_cmp);
     fmt_printf("[{%s %d} {%s %d} {%s %d}]\n",
-               fmt_str(so_at(people, 0).name), fmt_int(so_at(people, 0).age),
-               fmt_str(so_at(people, 1).name), fmt_int(so_at(people, 1).age),
-               fmt_str(so_at(people, 2).name), fmt_int(so_at(people, 2).age));
+               so_at(people, 0).name, so_at(people, 0).age,
+               so_at(people, 1).name, so_at(people, 1).age,
+               so_at(people, 2).name, so_at(people, 2).age);
 }

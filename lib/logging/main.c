@@ -7,8 +7,7 @@
 int main(void) {
     // Configure a text handler to write to standard output
     // anything with level INFO or higher.
-    os_file out = os_stdout();
-    slog_text_handler h = slog_new_text_handler(os_file_as_writer(&out), slog_level_info);
+    slog_text_handler h = slog_new_text_handler(os_stdout_writer, slog_level_info);
     slog_logger log = slog_new(slog_text_handler_as_handler(&h));
 
     // Log a message with two attributes: a string "user" and an integer "count".

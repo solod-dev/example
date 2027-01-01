@@ -114,8 +114,7 @@ static void person_free(person* p, mem_allocator* a) {
 }
 
 static void encode(void) {
-    so_byte abuf[256];
-    bytes_buffer out = bytes_fixed_buffer((so_bytes){abuf, 0, so_countof(abuf)});
+    bytes_buffer out = bytes_fixed_buffer(so_make_bytes_cap(0, 256));
     json_encoder enc = json_new_encoder(bytes_buffer_as_writer(&out));
 
     person p = {
@@ -127,7 +126,7 @@ static void encode(void) {
 
     so_error* err = json_encoder_err(&enc);
     if (err != NULL) so_panic(err->msg);
-    fmt_println(fmt_str(bytes_buffer_string(&out)));
+    fmt_println(bytes_buffer_string(&out));
     // {"name":"Alice","balance":{"currency":"USD","amount":100}}
 }
 
@@ -139,9 +138,9 @@ static void decode(void) {
     json_decoder_next(&dec);  // the opening {
     so_error* err = person_decode(&p, &mem_system, &dec);
     if (err != NULL) {
-        fmt_println(fmt_cstr("decode failed:"), fmt_err(err));
+        fmt_println("decode failed:", err);
     } else {
-        fmt_println(fmt_str(p.name), fmt_str(p.balance.currency), fmt_int(p.balance.amount));
+        fmt_println(p.name, p.balance.currency, p.balance.amount);
         // Alice USD 100
     }
 

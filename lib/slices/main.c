@@ -24,15 +24,14 @@ int main(void) {
         so_at(s, i) = (s.len - i) * 10;
     }
     fmt_printf("s = [%d %d %d %d]\n",
-               fmt_int(so_at(s, 0)), fmt_int(so_at(s, 1)),
-               fmt_int(so_at(s, 2)), fmt_int(so_at(s, 3)));
-    fmt_printf("s.len = %d, s.cap = %d\n", fmt_int(s.len), fmt_int(s.cap));
+               so_at(s, 0), so_at(s, 1), so_at(s, 2), so_at(s, 3));
+    fmt_printf("s.len = %d, s.cap = %d\n", s.len, s.cap);
 
     // Append grows a heap-allocated slice.
     // It automatically reallocates as necessary.
     s = slices_append(a, s, 50, 60);
-    fmt_printf("s[4] = %d, s[5] = %d\n", fmt_int(so_at(s, 4)), fmt_int(so_at(s, 5)));
-    fmt_printf("s.len = %d, s.cap = %d\n", fmt_int(s.len), fmt_int(s.cap));
+    fmt_printf("s[4] = %d, s[5] = %d\n", so_at(s, 4), so_at(s, 5));
+    fmt_printf("s.len = %d, s.cap = %d\n", s.len, s.cap);
 
     // Extend appends all elements from another slice.
     // Also reallocates as necessary.
@@ -40,40 +39,38 @@ int main(void) {
     so_at(other, 0) = 70;
     so_at(other, 1) = 80;
     s = slices_extend(a, s, other);
-    fmt_printf("s[6] = %d, s[7] = %d\n", fmt_int(so_at(s, 6)), fmt_int(so_at(s, 7)));
-    fmt_printf("s.len = %d, s.cap = %d\n", fmt_int(s.len), fmt_int(s.cap));
+    fmt_printf("s[6] = %d, s[7] = %d\n", so_at(s, 6), so_at(s, 7));
+    fmt_printf("s.len = %d, s.cap = %d\n", s.len, s.cap);
 
     // Check whether a value is in the slice.
-    fmt_printf("s contains 30 = %t\n", fmt_bool(slices_contains(s, 30)));
-    fmt_printf("s contains 99 = %t\n", fmt_bool(slices_contains(s, 99)));
+    fmt_printf("s contains 30 = %t\n", slices_contains(s, 30));
+    fmt_printf("s contains 99 = %t\n", slices_contains(s, 99));
 
     // Return the index of the first occurrence, or -1.
-    fmt_printf("s index of 30 = %d\n", fmt_int(slices_index(s, 30)));
-    fmt_printf("s index of 99 = %d\n", fmt_int(slices_index(s, 99)));
+    fmt_printf("s index of 30 = %d\n", slices_index(s, 30));
+    fmt_printf("s index of 99 = %d\n", slices_index(s, 99));
 
     // Create a shallow copy of a slice.
     ints clone = slices_clone(a, s);
-    fmt_printf("s[2] = %d, clone[2] = %d\n", fmt_int(so_at(s, 2)), fmt_int(so_at(clone, 2)));
+    fmt_printf("s[2] = %d, clone[2] = %d\n", so_at(s, 2), so_at(clone, 2));
 
     // Check whether two slices have the same elements.
-    fmt_printf("s == clone? %t\n", fmt_bool(slices_equal(s, clone)));
+    fmt_printf("s == clone? %t\n", slices_equal(s, clone));
 
     // Return the smallest/largest element.
-    fmt_printf("min(s) = %d\n", fmt_int(slices_min(s)));
-    fmt_printf("max(s) = %d\n", fmt_int(slices_max(s)));
+    fmt_printf("min(s) = %d\n", slices_min(s));
+    fmt_printf("max(s) = %d\n", slices_max(s));
 
     // Sort a slice of ordered types in ascending order.
     slices_sort(s);
     fmt_printf("s asc = [%d %d %d %d ...]\n",
-               fmt_int(so_at(s, 0)), fmt_int(so_at(s, 1)),
-               fmt_int(so_at(s, 2)), fmt_int(so_at(s, 3)));
+               so_at(s, 0), so_at(s, 1), so_at(s, 2), so_at(s, 3));
 
     // Sort with a custom comparison function. Here we sort
     // in descending order using the function defined above.
     slices_sort_func(s, cmp_int_desc);
     fmt_printf("s desc = [%d %d %d %d ...]\n",
-               fmt_int(so_at(s, 0)), fmt_int(so_at(s, 1)),
-               fmt_int(so_at(s, 2)), fmt_int(so_at(s, 3)));
+               so_at(s, 0), so_at(s, 1), so_at(s, 2), so_at(s, 3));
 
     // Release the allocated memory.
     mem_delete_slice(a, clone);
