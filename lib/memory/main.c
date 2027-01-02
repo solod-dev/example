@@ -23,7 +23,7 @@ int main(void) {
     mem_delete(&mem_system, p);
 
     // Allocate a slice with a given length and capacity.
-    ints nums = mem_make_slice(&mem_system, ints, 4, 4);
+    ints nums = mem_new_slice(&mem_system, ints, 4, 4);
     for (so_int i = 0; i < nums.len; i++) {
         so_at(nums, i) = (i + 1) * 10;
     }

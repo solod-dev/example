@@ -27,12 +27,11 @@ static void worker(void* arg) {
 }
 
 int main(void) {
-    // Initialize the channel with a caller-owned stack buffer (no heap allocation).
     enum { n_workers = 4,
            q_len = 8 };
-    so_int buf[n_workers + q_len];
-    pool p = {0};
-    sync_chan_init(&p.jobs, buf, so_countof(buf));
+    // Create a stack-backed channel. It doesn't allocate on the heap,
+    // but still needs sync_chan_free to release the internal resources.
+    pool p = {.jobs = sync_stack_chan(int_chan, n_workers + q_len)};
 
     // Start the worker threads.
     sync_thread workers[n_workers];

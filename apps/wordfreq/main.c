@@ -1,6 +1,8 @@
 // wordfreq - count the frequency of each word in a text file
 // and print the top N most common words.
-// make run example=apps/wordfreq args="-top=3 data/fruits.txt"
+//
+// make build example=apps/wordfreq
+// ./build/wordfreq -top=3 data/fruits.txt
 
 #include "so/bufio/bufio.h"
 #include "so/cmp/cmp.h"
@@ -55,7 +57,7 @@ static word_counts count_words(io_reader r) {
     // Collect word-count pairs into a slice and sort by count descending.
     word_counts entries = {0};
     if (maps_len(&counts) > 0) {
-        entries = mem_make_slice(&mem_system, word_counts, 0, maps_len(&counts));
+        entries = mem_new_slice(&mem_system, word_counts, 0, maps_len(&counts));
         maps_iter it = maps_range(&counts);
         while (maps_iter_next(&it)) {
             word_count entry = {

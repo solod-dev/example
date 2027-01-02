@@ -17,9 +17,9 @@ static int cmp_int_desc(const void* a, const void* b) {
 
 int main(void) {
     // Allocate a slice on the heap.
-    // mem_make_slice(allocator, slice_type, slice_len, slice_cap)
-    mem_allocator* a = &mem_system;          // malloc/free
-    ints s = mem_make_slice(a, ints, 4, 4);  // len = cap = 4
+    // mem_new_slice(allocator, slice_type, slice_len, slice_cap)
+    mem_allocator* a = &mem_system;         // malloc/free
+    ints s = mem_new_slice(a, ints, 4, 4);  // len = cap = 4
     for (so_int i = 0; i < s.len; i++) {
         so_at(s, i) = (s.len - i) * 10;
     }
@@ -35,7 +35,7 @@ int main(void) {
 
     // Extend appends all elements from another slice.
     // Also reallocates as necessary.
-    ints other = mem_make_slice(a, ints, 2, 2);
+    ints other = mem_new_slice(a, ints, 2, 2);
     so_at(other, 0) = 70;
     so_at(other, 1) = 80;
     s = slices_extend(a, s, other);
