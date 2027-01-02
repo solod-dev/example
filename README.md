@@ -1,6 +1,6 @@
 # Solod by example
 
-A hands-on introduction to [Solod](https://github.com/solod-dev/solod) — a batteries-included C11 library inspired by Go's stdlib.
+A hands-on introduction to [Solod](https://github.com/solod-dev/solod) — a batteries-included C library inspired by Go's stdlib.
 
 This repo contains individual [examples](#examples) and small [apps](#apps) that show how to use the library.
 
@@ -53,10 +53,11 @@ Coreutils:
 
 ## Setup
 
-The library is not included in this repo. Download the release tarball (`solod-X.Y.Z.tar.gz`) and extract its `so/` directory into the repo root:
+The library is not included in this repo. Download the [release tarball](https://github.com/solod-dev/solod/releases/latest) (`solod-X.Y.Z.tar.gz`) and extract its `so/` directory into the repo root:
 
 ```sh
-tar -xzf solod-X.Y.Z.tar.gz --strip-components=1 solod-X.Y.Z/so
+curl -LO "https://github.com/solod-dev/solod/releases/download/v0.5.0/solod-0.5.0.tar.gz"
+tar -xzf solod-0.5.0.tar.gz --strip-components=1 solod-0.5.0/so
 ```
 
 Then run an example:
